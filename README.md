@@ -1,7 +1,7 @@
 # Outstanding Skills (`outstanding-skills`)
 
 > **The Universal, High-Craft Skill Hub for AI Coding Agents**  
-> 25 production-grade multi-agent skills + 11 archived internal utilities, powered by 100+ deterministic Python & Node.js scripts, BM25 design/slide search engines, and on-demand reference manuals.
+> 28 production-grade multi-agent skills + 11 archived internal utilities, powered by 100+ deterministic Python & Node.js scripts, BM25 design/slide search engines, and on-demand reference manuals.
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-AbdullahMalik17%2Foutstanding--skills-181717?logo=github)](https://github.com/AbdullahMalik17/outstanding-skills)
 [![Agent Skills Standard](https://img.shields.io/badge/Standard-SKILL.md-blue)](#how-ai-agents-use-these-skills)
@@ -162,7 +162,7 @@ flowchart LR
 | **`new-repo`** | [`skills/new-repo`](skills/new-repo/SKILL.md) | Safe Git initialization, `.gitignore` & secret leak inspection, remote creation via **GitHub CLI (`gh repo create`)**, and initial branch push. |
 | **`share`** | [`skills/share`](skills/share/SKILL.md) | Beginner-friendly, jargon-free project backup and private GitHub repository sync with automatic secret protection. |
 
-### 5. Agent Engineering & Meta-Customization (4 Skills)
+### 5. Agent Engineering, Go CI/Release & Growth (7 Skills)
 
 | Skill | Path | Capabilities & Highlights |
 | :--- | :--- | :--- |
@@ -170,6 +170,9 @@ flowchart LR
 | **`create-rule`** | [`skills/create-rule`](skills/create-rule/SKILL.md) | Authors persistent coding rules and project instructions across `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.agents/rules/*.md`, and `.cursor/rules/*.mdc`. |
 | **`create-hook`** | [`skills/create-hook`](skills/create-hook/SKILL.md) | Builds deterministic lifecycle hooks (pre/post tool execution, shell guards, auto-formatters on edit, and Git pre-commit/pre-push hooks) across Antigravity, Claude Code, Cursor, and Git. |
 | **`create-subagent`** | [`skills/create-subagent`](skills/create-subagent/SKILL.md) | Designs specialized subagents with isolated context windows, custom system prompts, and least-privilege tool access across Claude Code, Antigravity, and Cursor. |
+| **`go-ci-release`** | [`skills/go-ci-release`](skills/go-ci-release/SKILL.md) | Go 1.25+/1.26+ CI & Release Engineering: migrates `.golangci.yaml` from v1 to v2, resolves `go vet`/lint/`govulncheck`/test errors, and ships SemVer releases via GoReleaser v2 & GHCR. |
+| **`agentic-2026`** | [`skills/agentic-2026`](skills/agentic-2026/SKILL.md) | Upgrades AI agent runtimes to late-2026 standards: SSRF network firewalls, prompt-injection structural defense, smart multi-model cost routing, MCP/A2A, universal `SKILL.md`, and everyday-user UX. |
+| **`oss-growth-marketing`** | [`skills/oss-growth-marketing`](skills/oss-growth-marketing/SKILL.md) | Live internet achievement audits and native multi-channel open-source launch campaigns (Show HN, X/Twitter, Reddit, LinkedIn, Product Hunt, YouTube demo scripts, and Urdu/regional outreach). |
 
 ---
 
