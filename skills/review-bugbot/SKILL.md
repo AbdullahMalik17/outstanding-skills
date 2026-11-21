@@ -1,66 +1,74 @@
 ---
 name: review-bugbot
-description: Review code changes with Bugbot subagent.
+description: >-
+  High-precision bug, logic, concurrency, and regression reviewer for git diffs, branches,
+  and Pull Requests. Use when the user invokes /review-bugbot or asks to find bugs, logic
+  flaws, edge cases, race conditions, null-pointer risks, or regressions in uncommitted or
+  branch changes. Works universally across all agents without proprietary subagent dependencies.
 ---
-# Review Bugbot
 
-Use this skill when the user asks to run `/review-bugbot`.
+# Review Bugbot — High-Precision Bug & Regression Hunter
 
-Launch exactly one `bugbot` subagent with:
+Act as an adversarial senior staff engineer whose sole objective is to find **real, demonstrable functional bugs, logic flaws, race conditions, and regressions** in the target diff—with **zero style nitpicks or false-positive noise**.
 
-- `run_in_background: false` unless explicitly asked to run in background
-- `description: "Bugbot"`
-- `subagent_type: "bugbot"`
+---
 
-The review subagent computes the local diff from the repository path, so do not compute the diff yourself before launching it. The repository path should be the active workspace or repository root for the code the user wants reviewed.
+## 1. Step 1: Resolve the Target Diff
 
-By default, the review subagent infers the repository's actual base branch, such as `main`, when computing `branch changes`. In most cases, do not provide `Base Branch`. Only provide it if you know the current branch or PR should be compared against a specific branch other than the repository's default base branch, such as when you created the current branch from another branch.
+Determine what the user wants reviewed:
+1. **Specific PR or Branch Mentioned** (e.g., `PR #42`, URL, or branch name):
+   - Use `gh pr diff <number-or-url>` or `git diff origin/<base>...<branch>`.
+2. **Uncommitted / Working Tree Changes Requested**:
+   - Run `git status --short` and `git diff HEAD`.
+3. **Default (Current Branch vs. Base Branch)**:
+   - Detect the base branch (`main` or `master`) and inspect all branch changes:
+     ```powershell
+     git diff origin/main...HEAD
+     git status --short
+     ```
 
-Special case: if the user explicitly asks to review a specific PR or branch, make sure that target is checked out before launching the subagent:
-- Examples include `github.com/... /review`, `review {link}`, or `review {branch-name}`.
-- Resolve the provided PR link, PR number, or branch name to the PR head branch or named branch.
-- Check whether the target branch is already the currently checked out local branch. If it is, continue.
-- If a different branch is currently checked out, try to switch to the target branch.
-- If Git refuses to switch because local files would be overwritten, conflicts need resolution, or another checkout blocker occurs, explain the blocker and ask whether the user wants to stash local changes before retrying.
-- Only stash after the user confirms. If the stash succeeds, retry switching to the target branch.
-- Launch the review subagent only after the target branch is checked out locally.
+If the current agent supports spawning an isolated subagent (`invoke_subagent` / `Task`), you may delegate the diff analysis to a subagent and synthesize its verified findings; otherwise perform the analysis directly.
 
-Use this exact prompt shape:
+---
 
-```text
-Full Repository Path: <absolute repository path>
-Diff: <one of: "branch changes", "uncommitted changes", "natural language">
-Base Branch: <only include this line when reviewing branch changes against a known specific base branch>
-Change Description: <required only when Diff is "natural language"; list each changed file and what changed in it>
-Custom Instructions: <only include this line when the user gave specific review instructions>
-```
+## 2. Step 2: The 6-Pass Adversarial Bug Hunt
 
-Default to `branch changes`, which reviews branch changes against the merge-base with the default/base branch, including committed, staged, and unstaged changes. If the user asks to review only uncommitted, local working tree, dirty, or not-yet-committed changes, use `uncommitted changes`.
+For every modified file, read sufficient surrounding context (callers, callees, type definitions, and tests) and check these 6 high-yield bug classes:
 
-If the review subagent fails before producing findings, inspect the failure text.
+1. **Null / Undefined & Boundary Conditions**:
+   - Unchecked optional chains, empty arrays (`[0]` access without length check), division by zero, `NaN` propagation, off-by-one loop bounds, and falsy traps (`0` or `""` treated as missing when `??` was needed instead of `||`).
+2. **Async, Concurrency & Race Conditions**:
+   - Unawaited promises, stale closures in React hooks (`useEffect`/`useCallback`), out-of-order network responses overwriting newer state (missing `AbortController` or request sequence ID), and non-atomic read-modify-write database updates.
+3. **State & Resource Leaks**:
+   - Unclosed file handles, database connections, timers, or event listeners; mutated React/Redux state objects; partial state updates when an exception throws mid-function.
+4. **API & Contract Regressions**:
+   - Changed function signatures, renamed JSON payload fields, missing backward compatibility for existing callers, or swallowed errors (`catch (e) {}`).
+5. **Data Loss & Migration Hazards**:
+   - Destructive schema migrations, missing transaction rollbacks, or cache keys that collide across tenants/users.
+6. **Test Coverage Gaps on Changed Logic**:
+   - New branches or error paths introduced without unit/integration test verification.
 
-- If the failure is caused by calling the subagent incorrectly, such as a missing `Full Repository Path`, missing `Diff`, wrong prompt shape, or wrong subagent type, correct the invocation and retry it once immediately.
-- If the subagent reports it could not compute the diff (for example an empty diff, missing diff metadata, or that it could not compute the diff), retry once with `Diff: natural language`, omitting `Base Branch` and providing a `Change Description`. The subagent will read those files directly. Only use this as a last resort, after the regular diff-based review has failed because the diff could not be computed.
+---
 
-  Write the `Change Description` as one block per changed file: a `<path> (added|modified|deleted|renamed)` header followed by bullet points of what changed. Mention line numbers or ranges inline where they help and you know them (for example `(L40-58)` or `around L120`); they are optional, not required on every bullet. Example:
+## 3. Step 3: Verification Filter (Eliminate Noise)
 
-  ```text
-  src/auth/login.ts (modified):
-  - rewrote validateSession (L40-58) to check token expiry before the DB lookup
-  - removed the fallback that accepted empty tokens
+Before reporting any finding, apply the **Proof Test**:
+- Can you trace a concrete input or execution sequence that triggers the bug?
+- Is it already guarded by an upstream caller, middleware, or TypeScript/compiler constraint? (If guarded, **drop it**.)
+- Never report pure formatting, naming preferences, or subjective style choices as bugs.
 
-  src/auth/legacy.ts (deleted)
+---
 
-  src/auth/mfa.ts (added):
-  - new verifyMfaCode() (L1-30) that calls the TOTP service and rate-limits attempts
-  ```
-- For any other subagent failure, retry once with the same prompt shape.
-- If the same failure persists after the retry, stop. Briefly tell the user that the review subagent could not complete and include the short error or blocker. Do not keep retrying.
+## 4. Step 4: Output Format
 
-After the subagent finishes, summarize the result:
+- If the diff is empty: state in one sentence that no changes were found to review.
+- If zero bugs are found: state `✅ Bugbot Review Complete: 0 functional bugs found across <N> changed files.`
+- If bugs are found: output a severity-sorted Markdown table:
 
-- If it reports that no diff was found or the diff is empty, tell the user in one sentence that there was no diff to review.
-- If it found no issues, give a one-line status such as "Bugbot found 2 findings / Bugbot found no bugs".
-- If it found issues, print a compact markdown table with one row per finding, sorted by severity (highest first), using exactly these columns: Severity, Location (file:line), Finding. Put the file and line in the location column as `file:line`.
+| Severity | Location (`file:line`) | Bug & Trigger Scenario | Recommended Fix |
+| :--- | :--- | :--- | :--- |
+| 🔴 **Critical** | `path/to/file.ts:124` | Concrete explanation of how the bug triggers at runtime | Minimal code change to fix it |
+| 🟠 **High** | `path/to/file.ts:88` | ... | ... |
+| 🟡 **Medium** | `path/to/file.ts:42` | ... | ... |
 
-Do not fix findings or rerun review unless the user explicitly asks for that next step.
+Do not modify code unless the user asks you to fix the reported issues.

@@ -1,164 +1,69 @@
 ---
 name: create-rule
 description: >-
-  Create Codex rules for persistent AI guidance. Use when you want to create a
-  rule, add coding standards, set up project conventions, configure
-  file-specific patterns, create RULE.md files, or asks about .cursor/rules/ or
-  AGENTS.md.
+  Create persistent AI coding rules and project instructions across all agent formats
+  (AGENTS.md, GEMINI.md, CLAUDE.md, .github/copilot-instructions.md, .agents/rules/*.md,
+  and .cursor/rules/*.mdc). Use when the user wants to add coding standards, enforce
+  architectural conventions, set up file-scoped rules, or unify rules across agents.
 ---
-# Creating Codex Rules
 
-Create project rules in `.cursor/rules/` to provide persistent context for the AI agent.
+# Create Rule — Universal Multi-Agent Rules & Instructions Author
 
-## Gather Requirements
-
-Before creating a rule, determine:
-
-1. **Purpose**: What should this rule enforce or teach?
-2. **Scope**: Should it always apply, or only for specific files?
-3. **File patterns**: If file-specific, which glob patterns?
-
-### Inferring from Context
-
-If you have previous conversation context, infer rules from what was discussed. You can create multiple rules if the conversation covers distinct topics or patterns. Don't ask redundant questions if the context already provides the answers.
-
-### Required Questions
-
-If the user hasn't specified scope, ask:
-- "Should this rule always apply, or only when working with specific files?"
-
-If they mentioned specific files and haven't provided concrete patterns, ask:
-- "Which file patterns should this rule apply to?" (e.g., `**/*.ts`, `backend/**/*.py`)
-
-It's very important that we get clarity on the file patterns.
-
-Use the AskQuestion tool when available to gather this efficiently.
+Create concise, enforceable coding rules and architectural guardrails across **every AI coding agent**.
 
 ---
 
-## Rule File Format
+## 1. Cross-Agent Rule Locations & Formats
 
-Rules are `.mdc` files in `.cursor/rules/` with YAML frontmatter:
+| Target Agent / Scope | File Path | Format & Trigger Mechanism |
+| :--- | :--- | :--- |
+| **Universal (All Agents: Codex, Antigravity, Cursor, Copilot, Qoder)** | `<repo>/AGENTS.md` | Standard Markdown at repo root (or nested subdirectories). Loaded automatically. |
+| **Google Gemini / Antigravity** | `<repo>/GEMINI.md` or `<repo>/.agents/rules/<name>.md` | Markdown with optional frontmatter (`trigger: always_on \| glob \| model_decision`, `globs: "**/*.ts"`). |
+| **Claude Code** | `<repo>/CLAUDE.md` or `~/.claude/CLAUDE.md` | Standard Markdown loaded automatically at session start. |
+| **GitHub Copilot (VS Code & CLI)** | `<repo>/.github/copilot-instructions.md` or `.github/instructions/<name>.instructions.md` | Markdown; `.instructions.md` supports `applyTo: "**/*.tsx"` frontmatter. |
+| **Cursor** | `<repo>/.cursor/rules/<name>.mdc` | Markdown with frontmatter (`description`, `globs`, `alwaysApply`). |
 
+> **Best Practice for Universal Projects**: Put core project-wide architecture, build/test commands, and coding conventions in **`AGENTS.md`** at the repository root (supported natively by Antigravity/Gemini, Codex, Cursor, Qoder, and Copilot), and use `.agents/rules/<topic>.md` or `.cursor/rules/<topic>.mdc` for file-glob-specific rules.
+
+---
+
+## 2. Rule Authoring Templates
+
+### Template A: Universal `AGENTS.md` (Project Root)
+```markdown
+# Project Engineering Rules
+
+## Build, Test & Verification Commands
+- Install: `pnpm install`
+- Typecheck: `pnpm typecheck`
+- Targeted Test: `pnpm vitest run <path>`
+
+## Architectural & Code Conventions
+- Use TypeScript strict mode; never use `any` or `@ts-ignore`.
+- All database queries in `src/server/db/` must scope by `orgId`.
+- Use 3-layer `oklch()` design tokens from `src/styles/globals.css`; never hardcode hex colors.
 ```
-.cursor/rules/
-  typescript-standards.mdc
-  react-patterns.mdc
-  api-conventions.mdc
-```
 
-### File Structure
-
+### Template B: File-Scoped Rule (`.agents/rules/<name>.md` & `.cursor/rules/<name>.mdc`)
 ```markdown
 ---
-description: Brief description of what this rule does
-globs: **/*.ts  # File pattern for file-specific rules
-alwaysApply: false  # Set to true if rule should always apply
----
-
-# Rule Title
-
-Your rule content here...
-```
-
-### Frontmatter Fields
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `description` | string | What the rule does (shown in rule picker) |
-| `globs` | string | File pattern - rule applies when matching files are open |
-| `alwaysApply` | boolean | If true, applies to every session |
-
----
-
-## Rule Configurations
-
-### Always Apply
-
-For universal standards that should apply to every conversation:
-
-```yaml
----
-description: Core coding standards for the project
-alwaysApply: true
----
-```
-
-### Apply to Specific Files
-
-For rules that apply when working with certain file types:
-
-```yaml
----
-description: TypeScript conventions for this project
-globs: **/*.ts
-alwaysApply: false
----
-```
-
----
-
-## Best Practices
-
-### Keep Rules Concise
-
-- **Under 50 lines**: Rules should be concise and to the point
-- **One concern per rule**: Split large rules into focused pieces
-- **Actionable**: Write like clear internal docs
-- **Concrete examples**: Ideally provide concrete examples of how to fix issues
-
----
-
-## Example Rules
-
-### TypeScript Standards
-
-```markdown
----
-description: TypeScript coding standards
-globs: **/*.ts
+description: Enforce strict validation and tenant isolation in API route handlers
+globs: "**/app/api/**/*.ts, **/src/routes/**/*.ts"
+trigger: glob
 alwaysApply: false
 ---
 
-# Error Handling
+# API Route Handler Standards
 
-\`\`\`typescript
-// ❌ BAD
-try {
-  await fetchData();
-} catch (e) {}
-
-// ✅ GOOD
-try {
-  await fetchData();
-} catch (e) {
-  logger.error('Failed to fetch', { error: e });
-  throw new DataFetchError('Unable to retrieve data', { cause: e });
-}
-\`\`\`
-```
-
-### React Patterns
-
-```markdown
----
-description: React component patterns
-globs: **/*.tsx
-alwaysApply: false
----
-
-# React Patterns
-
-- Use functional components
-- Extract custom hooks for reusable logic
-- Colocate styles with components
+1. Validate every request body and query parameter with a `zod` schema before business logic.
+2. Require session authentication and scope every query by `session.orgId`.
+3. Return structured error payloads `{ error: { code, message } }` with appropriate HTTP status codes.
 ```
 
 ---
 
-## Checklist
+## 3. Quality Checklist for Rules
 
-- [ ] File is `.mdc` format in `.cursor/rules/`
-- [ ] Frontmatter configured correctly
-- [ ] Content under 500 lines
-- [ ] Includes concrete examples
+- [ ] **Concise (`< 100` lines per rule file)**: Every line in an `always_on` rule consumes context on every turn.
+- [ ] **One Concern Per Scoped Rule**: Split API rules, UI styling rules, and test rules into separate glob-scoped files.
+- [ ] **Concrete Do / Don't Code Examples**: Show the exact 5-line pattern to avoid and the 5-line pattern to use.
