@@ -1,0 +1,28 @@
+{
+  "version": 3,
+  "skills": {
+    "mcp-builder": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "skillFolderHash": "ea6e4d7bc108b44b3009129688049e23d801f0f3",
+      "pluginName": "example-skills",
+      "installedAt": "2026-11-28T05:50:22.510Z",
+      "updatedAt": "2026-11-28T05:50:22.510Z"
+    },
+    "mcp-apps-builder": {
+      "source": "mcp-use/mcp-use",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mcp-use/mcp-use.git",
+      "commit": "bc8fb6f30bdf026419f5b12d6984dc43be7d7653",
+      "skillPath": "skills/mcp-apps-builder/SKILL.md",
+      "skillFolderHash": "d04de144b10e464932dc45236c4b39f92e8af8ea",
+      "pluginName": "mcp-apps-builder",
+      "installedAt": "2026-11-28T05:52:52.138Z",
+      "updatedAt": "2026-11-28T05:52:52.138Z"
+    }
+  },
+  "dismissed": {}
+}

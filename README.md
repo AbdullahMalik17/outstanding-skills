@@ -1,7 +1,7 @@
 # Outstanding Skills (`outstanding-skills`)
 
 > **The Universal, High-Craft Skill Hub for AI Coding Agents**  
-> 28 production-grade multi-agent skills + 11 archived internal utilities, powered by 100+ deterministic Python & Node.js scripts, BM25 design/slide search engines, and on-demand reference manuals.
+> 30 production-grade multi-agent skills + 11 archived internal utilities, powered by 100+ deterministic Python & Node.js scripts, BM25 design/slide search engines, and on-demand reference manuals.
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-AbdullahMalik17%2Foutstanding--skills-181717?logo=github)](https://github.com/AbdullahMalik17/outstanding-skills)
 [![Agent Skills Standard](https://img.shields.io/badge/Standard-SKILL.md-blue)](#how-ai-agents-use-these-skills)
@@ -115,7 +115,7 @@ flowchart LR
   - `/ui-ux-pro-max`, `/ui-styling`, `/design-system`, `/design`, `/brand`, `/banner-design`, `/slides`, `/visualize`
   - `/review`, `/review-bugbot`, `/review-security`, `/autopilot`, `/split-to-prs`, `/goal`, `/loop`
   - `/agent-reach`, `/context7-mcp`, `/seo`, `/deploy-with-vercel`, `/new-repo`, `/share`
-  - `/create-skill`, `/create-rule`, `/create-hook`, `/create-subagent`
+  - `/create-skill`, `/create-rule`, `/create-hook`, `/create-subagent`, `/mcp-builder`, `/mcp-apps-builder`
 
 ---
 
@@ -162,10 +162,12 @@ flowchart LR
 | **`new-repo`** | [`skills/new-repo`](skills/new-repo/SKILL.md) | Safe Git initialization, `.gitignore` & secret leak inspection, remote creation via **GitHub CLI (`gh repo create`)**, and initial branch push. |
 | **`share`** | [`skills/share`](skills/share/SKILL.md) | Beginner-friendly, jargon-free project backup and private GitHub repository sync with automatic secret protection. |
 
-### 5. Agent Engineering, Go CI/Release & Growth (7 Skills)
+### 5. Agent Engineering, MCP, Go CI/Release & Growth (9 Skills)
 
 | Skill | Path | Capabilities & Highlights |
 | :--- | :--- | :--- |
+| **`mcp-builder`** | [`skills/mcp-builder`](skills/mcp-builder/SKILL.md) | End-to-end guide for building production-grade **Model Context Protocol (MCP)** servers in TypeScript (MCP SDK) and Python (FastMCP), with evaluation harnesses and best-practice references. |
+| **`mcp-apps-builder`** | [`skills/mcp-apps-builder`](skills/mcp-apps-builder/SKILL.md) | Build, debug, migrate, and verify TypeScript **MCP servers and interactive MCP Apps** with `mcp-use`, covering tools, resources, React Views, OAuth, middleware, and Skills over MCP. |
 | **`create-skill`** | [`skills/create-skill`](skills/create-skill/SKILL.md) | Master skill engineering system for authoring, auditing, and synchronizing modular `SKILL.md` packages across all installed coding agents. |
 | **`create-rule`** | [`skills/create-rule`](skills/create-rule/SKILL.md) | Authors persistent coding rules and project instructions across `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.agents/rules/*.md`, and `.cursor/rules/*.mdc`. |
 | **`create-hook`** | [`skills/create-hook`](skills/create-hook/SKILL.md) | Builds deterministic lifecycle hooks (pre/post tool execution, shell guards, auto-formatters on edit, and Git pre-commit/pre-push hooks) across Antigravity, Claude Code, Cursor, and Git. |
@@ -199,8 +201,9 @@ Preserved internal reference skills and SDK type definitions for Cursor / Codex 
 ```text
 outstanding-skills/
 ├── README.md                        # Global documentation, catalog & installation guide
-├── skills/                          # 25 Universal Multi-Agent Production Skills
+├── skills/                          # 30 Universal Multi-Agent Production Skills
 │   ├── agent-reach/                 # 16-platform research router + platform references
+│   ├── agentic-2026/                # Late-2026 agentic security, cost routing & MCP/A2A
 │   ├── autopilot/                   # Autonomous PR merge-readiness loop
 │   ├── banner-design/               # 22-style banner design system
 │   ├── brand/                       # Brand identity, voice & token sync scripts (.cjs)
@@ -212,9 +215,13 @@ outstanding-skills/
 │   ├── deploy-with-vercel/          # Vercel CLI & MCP deployment pipeline
 │   ├── design/                      # Logos, 50 CIP mockups, SVG icons & brand production
 │   ├── design-system/               # 3-layer oklch() tokens & slide decision data
+│   ├── go-ci-release/               # Go CI/CD, golangci-lint v2 & GoReleaser v2
 │   ├── goal/                        # Evidence-first execution & completion audit engine
 │   ├── loop/                        # Recurring task & cadence runner
+│   ├── mcp-apps-builder/            # TypeScript MCP servers & interactive Views (mcp-use)
+│   ├── mcp-builder/                 # MCP server engineering & evaluation (TS & FastMCP)
 │   ├── new-repo/                    # Safe git init & gh repo create workflow
+│   ├── oss-growth-marketing/        # Multi-channel OSS launch & growth campaigns
 │   ├── review/                      # Code review router (Bugbot + Security + Full)
 │   ├── review-bugbot/               # High-precision bug, logic & concurrency reviewer
 │   ├── review-security/             # Adversarial AppSec & OWASP Top 10 auditor
