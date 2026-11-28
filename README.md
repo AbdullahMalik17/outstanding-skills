@@ -1,5 +1,13 @@
 # Outstanding Skills (`outstanding-skills`)
 
+<p align="center">
+  <a href="https://www.skillsdirectory.com/authors/abdullahmalik17"><img src="https://img.shields.io/badge/Skills%20Directory-20%20Grade--A%20Audited%20Skills-10b981?style=flat-square&logo=claude&logoColor=white" alt="Skills Directory 20 Grade-A audited skills" /></a>
+  <a href="https://skillsmp.com/creators/abdullahmalik17"><img src="https://img.shields.io/badge/SkillsMP-133%20Indexed%20Skills-6366f1?style=flat-square" alt="SkillsMP 133 indexed skills" /></a>
+  <a href="https://github.com/majiayu000/claude-skill-registry"><img src="https://img.shields.io/github/stars/majiayu000/claude-skill-registry?style=flat-square&label=100%2B%20Skills%20in%20claude-skill-registry&logo=github" alt="100+ skills in claude-skill-registry; live GitHub star count" /></a>
+  <a href="https://github.com/AbdullahMalik17/outstanding-skills/blob/main/LICENSE"><img src="https://img.shields.io/github/license/AbdullahMalik17/outstanding-skills?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/AbdullahMalik17/outstanding-skills/stargazers"><img src="https://img.shields.io/github/stars/AbdullahMalik17/outstanding-skills?style=flat-square" alt="GitHub stars" /></a>
+</p>
+
 > **The Universal, High-Craft Skill Hub for AI Coding Agents**  
 > 30 production-grade multi-agent skills + 11 archived internal utilities, powered by 100+ deterministic Python & Node.js scripts, BM25 design/slide search engines, and on-demand reference manuals.
 
